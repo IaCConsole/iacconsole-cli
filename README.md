@@ -15,6 +15,7 @@ The CLI dynamically orchestrates OpenTofu or Terraform deployments. It separates
 
 - [Key Features](#key-features)
 - [MCP Integration](#mcp-integration)
+- [CMDB Git Bridge](#cmdb-git-bridge)
 - [Use Cases](#use-cases)
 - [Related Open-Source Tools](#related-open-source-tools)
 - [Installation](#installation)
@@ -39,6 +40,12 @@ IaCConsole CLI supports the [Model Context Protocol (MCP)](https://modelcontextp
 
 - **Context-aware**: Assistants can retrieve dimension data, unit configurations, and inventory status directly through the protocol.
 - **AI-Native Workflow**: Use your preferred AI assistant to plan, generate, and troubleshoot your infrastructure without leaving your editor.
+
+## CMDB Git Bridge
+
+The hosted IaCConsole API also exposes the same CMDB dimensions through a read-only, on-the-fly Git repository called the **[CMDB Git Bridge](https://iacconsole.com/docs/cmdb-git-bridge)** (formerly called VirtualGitOps). ArgoCD or Flux can clone it and use `<dimKey>/<dimValue>.json` files as Helm values, so a CI job that updates a service image in the CMDB does not need to commit to a GitOps values repository.
+
+The CLI does not run a Git server. It reads configuration from the CMDB with `IACCONSOLE_TOKEN` and can report Terraform/OpenTofu outputs back to the API with `--report-output`. The bridge is the read-only Git view of that shared CMDB state. See the [CMDB Git Bridge guide](https://iacconsole.com/docs/cmdb-git-bridge) for workspaces, change history, and verification gates.
 
 ## Use Cases
 
